@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Library Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+:root{
+    --primary:#2e65dd;
+    --bg:#74839e;
+    --card:#ffffff;
+    --text:#222;
+    --sidebar:#1e293b;
+}
+
+.dark{
+    --bg:#0f172a;
+    --card:#1e293b;
+    --text:#ffffff;
+    --sidebar:#020617;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    display:flex;
+    transition:.3s;
+}
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:var(--sidebar);
+    color:white;
+    position:fixed;
+    left:0;
+    top:0;
+}
+
+.logo{
+    text-align:center;
+    padding:25px;
+    font-size:22px;
+    font-weight:bold;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    padding:18px 25px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.menu li:hover{
+    background:#334155;
+}
+
+.menu i{
+    margin-right:10px;
+}
+
+.main{
+    margin-left:250px;
+    width:100%;
+    padding:20px;
+}
+
+.navbar{
+    background:var(--card);
+    padding:15px 20px;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.toggle-btn{
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.cards{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:var(--card);
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card .number{
+    font-size:32px;
+    font-weight:bold;
+    color:var(--primary);
+}
+
+.table-box{
+    margin-top:30px;
+    background:var(--card);
+    padding:20px;
+    border-radius:15px;
+    overflow-x:auto;
+}
+
+.table-header{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+.search{
+    padding:10px;
+    width:250px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.add-btn{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th,
+table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+table th{
+    background:var(--primary);
+    color:white;
+}
+
+.status{
+    background:#16a34a;
+    color:white;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.action{
+    border:none;
+    padding:6px 10px;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+.edit{
+    background:#f59e0b;
+    color:white;
+}
+
+.delete{
+    background:#dc2626;
+    color:white;
+}
+
+@media(max-width:768px){
+
+.sidebar{
+    width:70px;
+}
+
+.logo{
+    font-size:14px;
+}
+
+.menu li span{
+    display:none;
+}
+
+.main{
+    margin-left:70px;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:10px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+📚 Library
+</div>
+
+<ul class="menu">
+<li><i class="fas fa-home"></i> <span>Dashboard</span></li>
+<li><i class="fas fa-book"></i> <span>Books</span></li>
+<li><i class="fas fa-users"></i> <span>Members</span></li>
+<li><i class="fas fa-exchange-alt"></i> <span>Issue Book</span></li>
+<li><i class="fas fa-undo"></i> <span>Return Book</span></li>
+<li><i class="fas fa-chart-line"></i> <span>Analytics</span></li>
+<li><i class="fas fa-cog"></i> <span>Settings</span></li>
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="navbar">
+<h2>Digital Library Management System</h2>
+
+<button class="toggle-btn" onclick="toggleTheme()">
+🌙 Dark Mode
+</button>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Books</h3>
+<div class="number">5,240</div>
+</div>
+
+<div class="card">
+<h3>Issued Books</h3>
+<div class="number">420</div>
+</div>
+
+<div class="card">
+<h3>Members</h3>
+<div class="number">1,205</div>
+</div>
+
+<div class="card">
+<h3>Overdue</h3>
+<div class="number">35</div>
+</div>
+
+</div>
+
+<div class="table-box">
+
+<div class="table-header">
+
+<input
+type="text"
+class="search"
+id="searchInput"
+placeholder="Search Books..."
+onkeyup="searchBooks()">
+
+<button class="add-btn">
++ Add Book
+</button>
+
+</div>
+
+<table id="bookTable">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Book Name</th>
+<th>Author</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>101</td>
+<td>JavaScript Guide</td>
+<td>John Smith</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+
+<tr>
+<td>102</td>
+<td>HTML & CSS</td>
+<td>David Lee</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+
+
+<tr>
+<td>103</td>
+<td>Database Systems</td>
+<td>Robert King</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+
+<tr>
+<td>104</td>
+<td>Engineering Mathematics</td>
+<td>B.S. Grewal</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+<tr>
+<td>105</td>
+<td>Engineering Physics</td>
+<td>R.K. Gaur</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+
+<tr>
+<td>106</td>
+<td>Electrical Technology</td>
+<td>B.L. Theraja</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+<tr>
+<td>107</td>
+<td>Database Systems</td>
+<td>Robert King</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+<tr>
+<td>108</td>
+<td>Network Analysis</td>
+<td>M.E. Van Valkenburg</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+<tr>
+<td>109</td>
+<td>Digital Electronics</td>
+<td>Morris Mano</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr><tr>
+<td>110</td>
+<td>Database Systems</td>
+<td>Robert King</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr><tr>
+<td>111</td>
+<td>Database Systems</td>
+<td>Robert King</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+<tr>
+<td>112</td>
+<td>Database Systems</td>
+<td>Robert King</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+<tr>
+<td>113</td>
+<td>Control Systems Engineering</td>
+<td>Norman S. Nise</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+<tr>
+<td>114</td>
+<td>Database Systems</td>
+<td>Robert King</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+<tr>
+<td>115</td>
+<td>Digital Electronics</td>
+<td>Morris Mano</td>
+<td><span class="status">Available</span></td>
+<td>
+<button class="action edit">Edit</button>
+<button class="action delete">Delete</button>
+</td>
+</tr>
+
+</tbody>
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+function searchBooks(){
+
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let rows =
+document.querySelectorAll("#bookTable tbody tr");
+
+rows.forEach(row=>{
+
+let text =
+row.textContent.toLowerCase();
+
+row.style.display =
+text.includes(input)
+? ""
+: "none";
+
+});
+}
+
+</script>
+
+</body>
+</html>
